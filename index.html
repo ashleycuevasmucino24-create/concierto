@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concierto K-pop</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎤 Concierto K-pop 2026</h1>
+        <p>Máximo 8 boletos por persona | ¡Disfruta tu experiencia K-pop!</p>
+    </header>
+
+    <div class="escenario">ESCENARIO</div>
+
+    <div id="mapaAsientos" class="mapa-asientos"></div>
+
+    <div class="panel-control">
+        <div class="info-seleccion">
+            <h3>Tu Selección</h3>
+            <p>Asientos: <span id="listaAsientosTexto">Ninguno</span></p>
+            <p>Total a pagar:</p>
+            <strong id="totalPrecio">$0</strong>
+            <div id="mensajeDescuento"></div>
+        </div>
+        <div class="datos-cliente">
+            <label>Nombre del titular:</label>
+            <input type="text" id="nombreCliente" placeholder="Nombre completo">
+            <label>Foto del titular:</label>
+            <input type="file" id="fotoCliente" accept="image/*">
+            <label>Correo electrónico:</label>
+            <input type="email" id="correoCliente" placeholder="Correo electrónico">
+            <button id="btnComprar" onclick="procesarCompra()" disabled>Confirmar Compra</button>
+        </div>
+    </div>
+
+    <h2>Historial de ventas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID Transacción</th>
+                <th>Cliente</th>
+                <th>Asiento</th>
+                <th>Zona</th>
+                <th>Precio</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody id="listaVentas"></tbody>
+    </table>
+</div>
+
+<!-- Tooltip con info del comprador -->
+<div id="tooltip"></div>
+
+<!-- Modal de boleto -->
+<div id="modalBoleto">
+    <div class="ticket-card">
+        <span class="btn-close" onclick="cerrarBoleto()">&times;</span>
+        <div id="contenidoBoleto"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
